@@ -12,6 +12,7 @@
   <a href="https://sharing-123.github.io/af-atrial-replication/"><img src="https://img.shields.io/badge/Live-3D_page-e6c48e?style=for-the-badge&labelColor=0b101b" alt="Live 3D page"></a>
   <a href="https://colab.research.google.com/github/sharing-123/af-atrial-replication/blob/main/af-atrial-replication.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-e6c48e?style=for-the-badge&labelColor=0b101b&logo=googlecolab&logoColor=e6c48e" alt="Open the notebook in Colab"></a>
   <a href="PROTOKOL.md"><img src="https://img.shields.io/badge/Protocol-hashed-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="Hashed protocol"></a>
+  <a href="https://osf.io/fg269"><img src="https://img.shields.io/badge/OSF-retrospective-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=osf&logoColor=6fb1f5" alt="Retrospective OSF registration"></a>
   <a href="#our-own-score-failed-as-well"><img src="https://img.shields.io/badge/External_test-not_met-ff5a6c?style=for-the-badge&labelColor=0b101b" alt="External test not met"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=python&logoColor=6fb1f5" alt="Python 3.12"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="MIT licence"></a>
@@ -101,7 +102,7 @@ flowchart LR
   A --> I["Raw CEL files<br>identity and scan dates"]
 ```
 
-The protocol was hashed before the main analysis but not registered publicly. [AMANDEMEN.md](AMANDEMEN.md) lists every later change and says whether it was made before or after a result was seen.
+The protocol was hashed before the main analysis but not registered publicly at that stage. It was [registered retrospectively at OSF](https://osf.io/fg269) once all analyses were complete, so it is not a preregistration. [AMANDEMEN.md](AMANDEMEN.md) lists every later change and says whether it was made before or after a result was seen.
 
 ## Reproduce it
 
