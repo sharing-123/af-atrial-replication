@@ -1,0 +1,14 @@
+{"mentah, pasien ganda ada": {"AF_SR": ["16/3", "7/6", "14/15", "5/5"], "inti": 102, "naik": 93, "sama_final": 48, "jaccard": 0.2553191489361702, "rho_41177_79768": 0.0988818911410351}, "mentah, tanpa ganda": {"AF_SR": ["13/3", "7/5", "14/15", "5/5"], "inti": 44, "naik": 39, "sama_final": 20, "jaccard": 0.12658227848101267, "rho_41177_79768": 0.02728177018587684}, "normal, pasien ganda ada": {"AF_SR": ["13/2", "7/6", "14/15", "5/5"], "inti": 151, "naik": 60, "sama_final": 124, "jaccard": 0.7701863354037267, "rho_41177_79768": 0.0985291722212366}, "final": {"AF_SR": ["12/2", "7/5", "14/15", "5/5"], "inti": 134, "naik": 51, "sama_final": 134, "jaccard": 1.0, "rho_41177_79768": 0.04736737926751968}}
+naik ['RCAN1', 'RNF216', 'ODF2', 'SLC6A6', 'PDE8B', 'SNAI2', 'S100A6', 'NAPSB', 'SOCS2', 'CHGB', 'EVI2A', 'FHL2', 'ATP1B4', 'TMCO3', 'RNASE6', 'TRIQK', 'RGS10', 'KDELR3', 'PI4KA', 'CLEC7A', 'TYW3', 'DHRS9', 'CD53', 'DTD1', 'HEXB', 'LPXN', 'LAPTM5', 'DUSP4', 'FCGR2B', 'SRPX', 'SH3BP5L', 'LETMD1', 'MYO1F', 'DNAJA4', 'TYROBP', 'FPR3', 'CXCR4', 'COPG1', 'CLEC10A', 'CSRP3', 'FCGR1B', 'C1QC', 'LOC645513', 'DOCK2', 'ARHGEF6', 'GAB2', 'CHRNB1', 'PLAC8', 'MSR1', 'COTL1', 'CPVL']
+turun ['GALNT16', 'TRDN', 'DLG2', 'RORB', 'ANKRD23', 'HOOK1', 'CYB561', 'C1orf105', 'JPH1', 'MCOLN3', 'PPM1L', 'HPN', 'SUSD4', 'LRRC49', 'CELSR2', 'NSDHL', 'SNX22', 'USP31', 'SGPP2', 'SMTNL2', 'CABLES2', 'FAM124A', 'NXPE3', 'ETNPPL', 'FAM120C', 'KLHL41', 'PCP4', 'DAPK2', 'KAT2B', 'SLC26A9', 'IBTK', 'RGS6', 'LGR6', 'STC2', 'LOC101928778', 'AAMDC', 'PHF20', 'ABLIM3', 'ASTN2', 'LINC00844', 'TPPP', 'FAM129A', 'TADA2B', 'MARCH6', 'LOC100507477', 'UBR3', 'FAM213A', 'SNX25', 'RPS6KB1', 'BMP7', 'C16orf72', 'PRPH2', 'ISOC1', 'KIAA0895', 'ANGPTL7', 'FAM46B', 'CDH13', 'LOC100129129', 'LRRC20', 'SYT13', 'CPLX3', 'C1orf168', 'BEX3', 'CHL1', 'PRNP', 'PTGDS', 'BLM', 'KCND3', 'PPL', 'AQP4', 'LY6K', 'TRAPPC12', 'TM7SF2', 'AGTPBP1', 'SFRP5', 'FAM181B', 'USP54', 'FAM81B', 'DNAJA2', 'YTHDF3', 'TMED8', 'RNLS', 'NUDT19']
+            g    fdr     I2  searah   inti
+gen                                       
+KCNK3   0.624  0.638  0.679   False  False
+JPH2   -0.839  0.316  0.464    True  False
+PITX2  -0.494  0.386  0.000    True  False
+KCNA5  -0.340  0.813  0.660   False  False
+RCAN1   1.409  0.000  0.000    True   True
+NPC2    1.619  0.182  0.738    True  False
+C1QC    1.232  0.038  0.311    True   True
+HEXB    1.280  0.020  0.238    True   True
+SLC6A6  1.360  0.001  0.000    True   True

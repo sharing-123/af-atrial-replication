@@ -1,0 +1,248 @@
+{
+ "artikel": 146,
+ "artikel_dengan_dataset": 146,
+ "artikel_bisa_uji": 128,
+ "pasangan": 667,
+ "pasangan_uji": 567,
+ "gen_uji": 395,
+ "replikasi": 0.2292768959435626,
+ "replikasi_ik": [
+  0.1786286350593173,
+  0.28231628637605877
+ ],
+ "latar_semua_gen": 0.07965022606448377,
+ "latar_padan_z": 0.10485008818342152,
+ "searah": 0.7372134038800705,
+ "searah_ik": [
+  0.6926068193061082,
+  0.7760453869047619
+ ],
+ "searah_latar": 0.5377738164043273,
+ "searah_latar_padan": 0.5866490299823633,
+ "jika_acuan_p05": {
+  "n": 264,
+  "replikasi": 0.29924242424242425,
+  "searah": 0.8257575757575758
+ },
+ "gen_acuan_p05": 0.4656084656084656,
+ "unik": {
+  "gen": 452,
+  "terukur": 435,
+  "inti": 33,
+  "pct_inti": 0.07586206896551724,
+  "pct_inti_semua": 0.008569966743412637,
+  "searah4": 0.2896551724137931,
+  "searah4_semua": 0.1634689178818112,
+  "fdr05": 33,
+  "nominal": 0.27586206896551724,
+  "nominal_semua": 0.08557175748273216,
+  "inti_terbit": [
+   "CXCR4",
+   "CHGB",
+   "TYROBP",
+   "LAPTM5",
+   "RCAN1",
+   "MCOLN3",
+   "C1QC",
+   "BMP7",
+   "FHL2",
+   "C1orf105",
+   "GALNT16",
+   "SLC6A6",
+   "SNAI2",
+   "ATP1B4",
+   "CHL1",
+   "CLEC10A",
+   "COPG1",
+   "COTL1",
+   "CPLX3",
+   "CSRP3",
+   "DAPK2",
+   "DHRS9",
+   "DNAJA4",
+   "HEXB",
+   "KAT2B",
+   "TRDN",
+   "AQP4",
+   "PTGDS",
+   "RNASE6",
+   "RORB",
+   "SLC26A9",
+   "STC2",
+   "SYT13"
+  ],
+  "fisher_p": 2.578445072078087e-22
+ },
+ "paling_sering": [
+  {
+   "gen": "CXCR2",
+   "n": 11,
+   "g": 1.09,
+   "fdr": 0.452,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "CXCR4",
+   "n": 10,
+   "g": 0.96,
+   "fdr": 0.028,
+   "inti": true,
+   "searah": true
+  },
+  {
+   "gen": "CHGB",
+   "n": 9,
+   "g": 1.37,
+   "fdr": 0.007,
+   "inti": true,
+   "searah": true
+  },
+  {
+   "gen": "ITGB2",
+   "n": 8,
+   "g": 0.9,
+   "fdr": 0.148,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "NCF2",
+   "n": 8,
+   "g": 1.3,
+   "fdr": 0.206,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "S100A12",
+   "n": 8,
+   "g": 0.95,
+   "fdr": 0.44,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "TYROBP",
+   "n": 7,
+   "g": 1.2,
+   "fdr": 0.028,
+   "inti": true,
+   "searah": true
+  },
+  {
+   "gen": "CCR2",
+   "n": 6,
+   "g": 0.74,
+   "fdr": 0.141,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "IGFBP2",
+   "n": 6,
+   "g": 1.23,
+   "fdr": 0.166,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "S100A9",
+   "n": 6,
+   "g": 0.57,
+   "fdr": 0.722,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "S100A8",
+   "n": 6,
+   "g": 1.04,
+   "fdr": 0.512,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "HLA-DRA",
+   "n": 5,
+   "g": 1.01,
+   "fdr": 0.502,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "FOS",
+   "n": 5,
+   "g": -0.1,
+   "fdr": 0.914,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "CXCL12",
+   "n": 5,
+   "g": 0.98,
+   "fdr": 0.104,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "MYC",
+   "n": 5,
+   "g": 0.32,
+   "fdr": 0.778,
+   "inti": false,
+   "searah": false
+  },
+  {
+   "gen": "SOD2",
+   "n": 5,
+   "g": -1.2,
+   "fdr": 0.187,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "CYBB",
+   "n": 4,
+   "g": 1.43,
+   "fdr": 0.159,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "IGFBP3",
+   "n": 4,
+   "g": 1.07,
+   "fdr": 0.195,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "CASP8",
+   "n": 4,
+   "g": 0.75,
+   "fdr": 0.14,
+   "inti": false,
+   "searah": true
+  },
+  {
+   "gen": "IL1B",
+   "n": 4,
+   "g": -0.39,
+   "fdr": 0.758,
+   "inti": false,
+   "searah": false
+  }
+ ],
+ "rho_popularitas_z": [
+  0.29525868220402096,
+  3.3649108263851585e-10
+ ],
+ "gabung_41177_79768": {
+  "artikel_semua": 99,
+  "dari": 203,
+  "teks_penuh_terbaca": 164
+ },
+ "inti_belum_terbit": 101
+}

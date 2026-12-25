@@ -1,0 +1,19 @@
+{
+ "q": {
+  "main": "(GSE41177 OR GSE79768 OR GSE115574 OR GSE14975) AND (TITLE:\"atrial fibrillation\" OR ABSTRACT:\"atrial fibrillation\")",
+  "both": "GSE41177 AND GSE79768",
+  "both_AF": "GSE41177 AND GSE79768 AND (TITLE:\"atrial fibrillation\" OR ABSTRACT:\"atrial fibrillation\")",
+  "replik": "(GSE41177 OR GSE79768 OR GSE115574 OR GSE14975) AND (ABSTRACT:\"replicability\" OR ABSTRACT:\"reproducibility\" OR ABSTRACT:\"replication\" OR ABSTRACT:\"meta-analysis\") AND \"atrial fibrillation\"",
+  "overlap": "GSE41177 AND GSE79768 AND (\"same patients\" OR \"overlapping patients\" OR \"duplicate samples\" OR \"overlapping samples\" OR \"patient overlap\" OR \"sample overlap\")",
+  "judul": "(TITLE:\"atrial fibrillation\") AND (TITLE:replicability OR TITLE:reproducibility OR TITLE:\"meta-analysis\") AND (TITLE:transcriptome OR TITLE:transcriptomic OR TITLE:\"gene expression\" OR TITLE:\"RNA-seq\" OR TITLE:microarray)"
+ },
+ "n": {
+  "main": 203,
+  "both": 104,
+  "both_AF": 100,
+  "replik": 7,
+  "overlap": 2,
+  "judul": 2,
+  "tanggal": "2026-12-25"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "GSE41177": {
+  "n": 19,
+  "tanpa_tgl": 0,
+  "hari": 9,
+  "hari_campuran": 0,
+  "array_hari_campuran": 0
+ },
+ "GSE79768": {
+  "n": 13,
+  "tanpa_tgl": 0,
+  "hari": 4,
+  "hari_campuran": 0,
+  "array_hari_campuran": 0
+ },
+ "GSE115574": {
+  "n": 29,
+  "tanpa_tgl": 0,
+  "hari": 12,
+  "hari_campuran": 9,
+  "array_hari_campuran": 26
+ },
+ "GSE14975": {
+  "n": 10,
+  "tanpa_tgl": 0,
+  "hari": 2,
+  "hari_campuran": 2,
+  "array_hari_campuran": 10
+ }
+}

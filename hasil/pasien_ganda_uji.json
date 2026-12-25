@@ -1,0 +1,84 @@
+{
+ "probe": 65,
+ "top8": [
+  [
+   "AF2",
+   "AF19",
+   0.727,
+   true
+  ],
+  [
+   "AF7",
+   "AF32",
+   0.544,
+   true
+  ],
+  [
+   "SR1",
+   "SR76",
+   0.538,
+   true
+  ],
+  [
+   "AF8",
+   "AF34",
+   0.476,
+   true
+  ],
+  [
+   "AF1",
+   "AF20",
+   0.396,
+   false
+  ],
+  [
+   "AF7",
+   "SR15",
+   0.329,
+   false
+  ],
+  [
+   "AF15",
+   "AF33",
+   0.314,
+   false
+  ],
+  [
+   "AF10",
+   "AF20",
+   0.313,
+   false
+  ]
+ ],
+ "jumlah_pasangan_usia_seks_sama": 7,
+ "total_pasangan": 247,
+ "p_empat_teratas_cocok": 4.9999750001249995e-06,
+ "dalam_orang_median": 0.7172280412096114,
+ "dalam_orang_min": 0.3653877386811119,
+ "semua_pasangan": {
+  "GSE41177/GSE79768": {
+   "maks": 0.72,
+   "di_atas_045": 11
+  },
+  "GSE41177/GSE115574": {
+   "maks": 0.486,
+   "di_atas_045": 1
+  },
+  "GSE41177/GSE14975": {
+   "maks": 0.493,
+   "di_atas_045": 1
+  },
+  "GSE79768/GSE115574": {
+   "maks": 0.418,
+   "di_atas_045": 0
+  },
+  "GSE79768/GSE14975": {
+   "maks": 0.382,
+   "di_atas_045": 0
+  },
+  "GSE115574/GSE14975": {
+   "maks": 0.384,
+   "di_atas_045": 0
+  }
+ }
+}
