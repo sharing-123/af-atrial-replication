@@ -1,36 +1,128 @@
-# Replicability of published atrial fibrillation genes
+<p align="center"><a href="https://sharing-123.github.io/af-atrial-replication/"><img src="assets/banner.webp" width="100%" alt="A Second Look at Atrial Fibrillation, a glass heart with a solid red left atrium inside an irregular rhythm"></a></p>
 
-Code and results for a reanalysis of four widely reused left atrial expression datasets: GSE41177, GSE79768, GSE115574 and GSE14975. Everything here comes from public data.
+<h1 align="center">A Second Look at Atrial Fibrillation</h1>
 
-## Main results
+<p align="center"><em>Four datasets, 146 articles, and the genes that did not replicate</em></p>
 
-| Question | Result | File |
-|---|---|---|
-| Do the datasets share patients? | Four patients are in both GSE41177 and GSE79768. Raw probe fingerprints correlate at 0.71 to 0.90; the next pair is at 0.42. Two patients carry the same laboratory number in the CEL file names. | `hasil/cel_pasien_ganda.json` |
-| Is rhythm separable from batch? | Not in GSE41177 or GSE79768: no scan date includes both AF and sinus rhythm. In GSE115574, 26 of 29 arrays, and in GSE14975 all 10, were scanned on mixed days. | `hasil/tanggal_pindai.csv` |
-| Are the deposited matrices comparable? | In GSE41177, 99.4% of genes look higher in AF before normalization and 50.7% after. | `hasil/mutu.json` |
-| Do published gene claims replicate? | 22.9% of 567 testable claims (95% CI 17.9 to 28.2), against 10.5% of matched background genes. | `hasil/replikasi_literatur.json` |
-| Does our own gene score hold up? | **No.** The prespecified external test missed its criterion: Hedges g 0.94 (95% CI -0.04 to 1.91). A cohort added later was also negative: g 0.31 (-0.46 to 1.07). | `hasil/eksternal.json`, `hasil/eksternal_tambahan.json` |
+<p align="center">
+  <a href="https://orcid.org/0000-0002-0489-3665">Lies Dina Liastuti</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-3771-4486">Muhammad Allam Rafi</a> &nbsp;·&nbsp; <a href="https://orcid.org/0000-0002-8514-7196">Averina Geffanie Suwana</a>
+</p>
 
-Do not use the 134-gene list as an AF marker. Two of its four source datasets have the batch problem above, and the two balanced datasets alone give only 4 genes at FDR < 0.05.
+<p align="center">
+  <a href="https://sharing-123.github.io/af-atrial-replication/"><img src="https://img.shields.io/badge/Live-3D_page-e6c48e?style=for-the-badge&labelColor=0b101b" alt="Live 3D page"></a>
+  <a href="https://colab.research.google.com/github/sharing-123/af-atrial-replication/blob/main/af-atrial-replication.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-e6c48e?style=for-the-badge&labelColor=0b101b&logo=googlecolab&logoColor=e6c48e" alt="Open the notebook in Colab"></a>
+  <a href="PROTOKOL.md"><img src="https://img.shields.io/badge/Protocol-hashed-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="Hashed protocol"></a>
+  <a href="#our-own-score-failed-as-well"><img src="https://img.shields.io/badge/External_test-not_met-ff5a6c?style=for-the-badge&labelColor=0b101b" alt="External test not met"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=python&logoColor=6fb1f5" alt="Python 3.12"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="MIT licence"></a>
+</p>
 
-## Reproduce
+<p align="center"><a href="#what-we-found">Findings</a> &nbsp;·&nbsp; <a href="#the-notebook">Notebook</a> &nbsp;·&nbsp; <a href="#how-the-study-runs">Design</a> &nbsp;·&nbsp; <a href="#reproduce-it">Reproduce it</a> &nbsp;·&nbsp; <a href="#what-remains-uncertain">Limits</a> &nbsp;·&nbsp; <a href="#citation-and-licence">Cite</a></p>
 
-Python 3.12. Run everything from the repository root.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
+  <img src="assets/stats-dark.svg" width="100%" alt="4 patients in two datasets, 0 scan days shared in two datasets, 22.9% of 567 claims replicated, 134 core genes from 15,636, pooled g 0.94 with an interval that includes 0">
+</picture>
+
+Much of what is written about gene expression in atrial fibrillation (AF) comes from the same few public datasets of left atrial tissue. We went back to the raw files of the most popular ones and asked three plain questions. Are the patients different people, are the measurements comparable, and do the published genes hold up in data their authors never touched?
+
+<p align="center"><a href="https://sharing-123.github.io/af-atrial-replication/"><img src="assets/journey.webp" width="100%" alt="A walk past six exhibits, from a glass heart to the patients of five external cohorts"></a></p>
+<p align="center"><sub>Every bead, column and rod is drawn from <a href="docs/evidence.json">evidence.json</a>, which is built from the result files. <a href="https://sharing-123.github.io/af-atrial-replication/">Walk it yourself</a>.</sub></p>
+
+## What we found
+
+### Four patients were counted twice
+
+<img src="assets/twins.webp" width="100%" alt="Columns of correlation between the patients of two datasets, four of them far taller than the rest">
+
+GSE41177 and GSE79768 share four patients. Across 670 probe-level markers those pairs correlate at 0.90, 0.84, 0.82 and 0.71, and no other pair exceeds 0.42. Two of them carry the same laboratory number in the names of the raw files. The arrays themselves differ, so the tissue was hybridized again.
+
+### Disease and batch arrived together
+
+<img src="assets/calendar.webp" width="100%" alt="An abacus of scan days on which two datasets never mix patients with and without atrial fibrillation">
+
+| Dataset | Left atrial arrays | Scan days | Days with both groups | Arrays on those days |
+|---|---:|---:|---:|---:|
+| GSE41177 | 19 | 9 | 0 | 0 |
+| GSE79768 | 13 | 4 | 0 | 0 |
+| GSE115574 | 29 | 12 | 9 | 26 |
+| GSE14975 | 10 | 2 | 2 | 10 |
+
+In the first two datasets a difference between AF and sinus rhythm is also a difference between scan days, and batch correction cannot separate them. Of the 146 articles we curated, 134 used at least one of these two.
+
+### A shifted matrix changed the gene list
+
+<img src="assets/genes.webp" width="100%" alt="A cloud of 15,636 genes with 134 core genes rising out of it">
+
+In the matrix deposited for GSE41177, 99.4% of genes look higher in AF. After normalization the share is 50.7%. Correcting the data left 134 core genes, and only 48 of the 102 genes found without correction were among them.
+
+### Most published claims did not travel
+
+<img src="assets/claims.webp" width="100%" alt="One bead for each of 567 claims, with the 130 that replicated rising on stems">
+
+Tested only where their authors had not looked, 22.9% of 567 claims replicated (95% CI 17.9% to 28.2%), against 10.5% of matched background genes. *CXCR2*, the gene named most often, was strong in the two confounded datasets and weak or absent in the balanced ones.
+
+### Our own score failed as well
+
+<img src="assets/trial.webp" width="100%" alt="Patients of five external cohorts arranged by score">
+
+| Cohort | Tissue | AF / SR | Hedges g (95% CI) | AUC |
+|---|---|---:|---:|---:|
+| GSE128188 | Left appendage | 5 / 5 | 1.66 (0.23 to 3.10) | 0.92 |
+| GSE138252 | Left atrial cardiomyocyte nuclei | 5 / 5 | 0.28 (−0.97 to 1.53) | 0.64 |
+| GSE269882 | Right appendage | 10 / 9 | 0.05 (−0.86 to 0.95) | 0.46 |
+| GSE2240 | Right appendage | 10 / 20 | 1.83 (0.94 to 2.72) | 0.91 |
+| Pooled, primary test | | 30 / 39 | 0.94 (−0.04 to 1.91) | |
+| GSE282504, added later | Left atrium | 20 / 10 | 0.31 (−0.46 to 1.07) | 0.54 |
+
+The protocol asked for a lower confidence limit above zero, and the score did not deliver it. Please do not use the 134 genes as a marker of AF. The two balanced datasets alone support only four genes at an FDR below 0.05.
+
+## The notebook
+
+The [Colab notebook](https://colab.research.google.com/github/sharing-123/af-atrial-replication/blob/main/af-atrial-replication.ipynb) retraces each finding with its output already stored. It rebuilds the pooled effect from the score of every patient, and its last cell lets you look up any gene.
+
+```text
+CXCR2  pooled g 1.09, FDR 0.452, not a core gene, named in 11 curated articles
+  GSE41177 2.15  GSE79768 2.19  GSE115574 -0.23  GSE14975 0.77
+```
+
+## How the study runs
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#121a2a", "primaryTextColor": "#f3eee6", "primaryBorderColor": "#e6c48e", "lineColor": "#9aa6b8", "fontFamily": "Georgia, serif"}}}%%
+flowchart LR
+  A["Four left atrial datasets"] --> B["Shared patients removed<br>arrays checked and normalized"]
+  B --> C["Meta-analysis<br>134 core genes"]
+  C --> D["Genes frozen by hash"]
+  D --> E["Four external cohorts<br>opened once"]
+  F["203 articles in Europe PMC"] --> G["146 articles<br>667 gene claims"]
+  G --> H["567 claims tested<br>in unused datasets"]
+  B --> H
+  A --> I["Raw CEL files<br>identity and scan dates"]
+```
+
+The protocol was hashed before the main analysis but not registered publicly. [AMANDEMEN.md](AMANDEMEN.md) lists every later change and says whether it was made before or after a result was seen.
+
+## Reproduce it
+
+Run everything from the root of the repository with Python 3.12.
 
 ```bash
 pip install -r requirements.txt
-python skrip/unduh.py          # public inputs, about 90 MB
-python skrip/00_mutu.py        # array quality and normalization
-python skrip/01b_pasien_ganda_uji.py
-python skrip/03_internal.py    # meta-analysis; rewrites hasil/gen_skor.json with identical content
-python skrip/04_ketahanan.py
-python skrip/09_dampak.py
-python skrip/19_dampak_batch.py
-python skrip/13_audit.py       # recomputes key numbers independently
+python skrip/unduh.py                 # public inputs, about 90 MB
+python skrip/00_mutu.py               # array quality and normalization
+python skrip/01b_pasien_ganda_uji.py  # shared patients, deposited matrices
+python skrip/03_internal.py           # meta-analysis and core genes
+python skrip/04_ketahanan.py          # sensitivity analyses
+python skrip/09_dampak.py             # effect of the data problems
+python skrip/19_dampak_batch.py       # confounded against balanced datasets
+python skrip/13_audit.py              # recomputes the key numbers independently
 ```
 
-Raw CEL checks (331 MB more):
+A clean download and rerun of these steps on 25 December 2026 reproduced every result file byte for byte.
+
+<details>
+<summary>Raw CEL files, 331 MB more</summary>
 
 ```bash
 python skrip/unduh.py --cel
@@ -40,27 +132,37 @@ python skrip/16_cel_baca.py GSE79768
 python skrip/17_cel_sidikjari.py
 python skrip/18_tanggal_pindai.py
 ```
+</details>
 
-The external tests (`07_eksternal.py`, `14_eksternal_tambahan.py`) refuse to run while their result files exist, because each was meant to be opened once. `07a`, `14a` and `14b` prepare their inputs.
+<details>
+<summary>External cohorts, 3D page and notebook</summary>
 
-## Layout
+`07_eksternal.py` and `14_eksternal_tambahan.py` refuse to run while their result files exist, because each was meant to be opened once. Their inputs are prepared by `07a`, `14a` and `14b`.
 
-File names and code comments are in Indonesian: `skrip` is code, `hasil` is results.
+`skrip/20_situs.py` writes the numbers for the 3D page, `showcase/record.py` films it, `showcase/figures.py` draws the cards and `showcase/notebook.py` writes and runs the notebook.
+</details>
 
-- `PROTOKOL.md`: protocol, hashed before the main analysis. It was **not** publicly registered.
-- `AMANDEMEN.md`: every later change, and whether it was made before or after results were seen.
-- `hasil/kurasi_literatur.csv`, `hasil/pasangan_artikel_gen.csv`: curated articles and gene claims.
-- `hasil/v1_batal/`: the first discovery run, withdrawn after the GSE41177 problem was found.
+| Folder | Contents |
+|---|---|
+| `skrip` | Analysis code, with comments in Indonesian |
+| `hasil` | Every result file, including the withdrawn first run in `v1_batal` |
+| `docs` | The 3D page |
+| `showcase` | Tools for the clips, cards and notebook |
 
-Later notes were appended to `AMANDEMEN.md`, so its current hash differs from the ones recorded at earlier freezes.
+## What remains uncertain
 
-## Limits
+The identity of the shared patients is inferred from expression, probe signal, age, sex and file names. No genotypes were available, and the depositors have not been asked to confirm it.
 
-- Gene claims were curated with an AI model (Claude, Anthropic) and have not had a second human check.
-- Analysis code was also written with AI assistance.
-- Patient identity is inferred from expression, probe signal, age, sex and file names, not from genotypes.
-- Scan date is only a partial record of batch.
+Gene claims were curated from titles and abstracts by an AI model (Claude, Anthropic) and still need a second human check. The analysis code was written with the same assistance.
 
-## License
+Scan date is an incomplete record of batch, and age, drugs, valve disease and duration of AF could not be adjusted for.
 
-Code: MIT. Result tables: CC BY 4.0. The source data belong to their depositors; please cite the original GEO series.
+## On a phone
+
+<p align="center"><img src="assets/phone.webp" width="300" alt="The same walk on a phone"></p>
+
+## Citation and licence
+
+GitHub offers a ready reference under *Cite this repository*, taken from [CITATION.cff](CITATION.cff). Code is released under the [MIT licence](LICENSE) and the result tables under CC BY 4.0. The source data belong to their depositors, so please cite the original GEO series as well.
+
+The heart comes from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-reference-library), CC BY 4.0, recoloured. The rhythm drawn around it is schematic.

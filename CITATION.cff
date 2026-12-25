@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: Shared patients, confounded batches and the replicability of published atrial fibrillation genes in four widely reused left atrial datasets
+type: software
+authors:
+  - {family-names: Liastuti, given-names: Lies Dina, orcid: "https://orcid.org/0000-0002-0489-3665"}
+  - {family-names: Rafi, given-names: Muhammad Allam, orcid: "https://orcid.org/0009-0000-3771-4486"}
+  - {family-names: Suwana, given-names: Averina Geffanie, orcid: "https://orcid.org/0000-0002-8514-7196"}
+date-released: 2026-12-25
+license: MIT
+repository-code: https://github.com/sharing-123/af-atrial-replication
+url: https://sharing-123.github.io/af-atrial-replication/
