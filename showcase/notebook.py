@@ -201,7 +201,12 @@ Heart model from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-ref
 
 book = nf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}, "language_info": {"name": "python"}, "colab": {"provenance": [], "toc_visible": True}})
 sys.stdout.reconfigure(encoding="utf-8")
+# the stored run reads the local copy of the same files, then the public address is put back
+LOCAL, PUBLIC = (ROOT / "hasil").as_uri() + "/", RAW + "hasil/"
+setup = next(c for c in book.cells if PUBLIC in c.source and c.cell_type == "code")
+setup.source = setup.source.replace(PUBLIC, LOCAL)
 NotebookClient(book, timeout=120, kernel_name="python3").execute()
+setup.source = setup.source.replace(LOCAL, PUBLIC)
 for c in book.cells:
     c.metadata.pop("execution", None)
     for o in c.get("outputs", []):
