@@ -13,6 +13,7 @@
   <a href="https://colab.research.google.com/github/sharing-123/af-atrial-replication/blob/main/af-atrial-replication.ipynb"><img src="https://img.shields.io/badge/Open_in-Colab-e6c48e?style=for-the-badge&labelColor=0b101b&logo=googlecolab&logoColor=e6c48e" alt="Open the notebook in Colab"></a>
   <a href="PROTOKOL.md"><img src="https://img.shields.io/badge/Protocol-hashed-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="Hashed protocol"></a>
   <a href="https://osf.io/fg269"><img src="https://img.shields.io/badge/OSF-retrospective-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=osf&logoColor=6fb1f5" alt="Retrospective OSF registration"></a>
+  <a href="https://doi.org/10.5281/zenodo.25681563"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25681563-e6c48e?style=for-the-badge&labelColor=0b101b" alt="Zenodo DOI"></a>
   <a href="#our-own-score-failed-as-well"><img src="https://img.shields.io/badge/External_test-not_met-ff5a6c?style=for-the-badge&labelColor=0b101b" alt="External test not met"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=python&logoColor=6fb1f5" alt="Python 3.12"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="MIT licence"></a>
@@ -164,6 +165,6 @@ Scan date is an incomplete record of batch, and age, drugs, valve disease and du
 
 ## Citation and licence
 
-GitHub offers a ready reference under *Cite this repository*, taken from [CITATION.cff](CITATION.cff). Code is released under the [MIT licence](LICENSE) and the result tables under CC BY 4.0. The source data belong to their depositors, so please cite the original GEO series as well.
+GitHub offers a ready reference under *Cite this repository*, taken from [CITATION.cff](CITATION.cff). The code and results are archived at [doi.org/10.5281/zenodo.25681563](https://doi.org/10.5281/zenodo.25681563), without the illustrations. Code is released under the [MIT licence](LICENSE) and the result tables under CC BY 4.0. The source data belong to their depositors, so please cite the original GEO series as well.
 
 The heart comes from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-reference-library), CC BY 4.0, recoloured. The rhythm drawn around it is schematic.
