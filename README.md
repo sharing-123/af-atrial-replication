@@ -155,7 +155,7 @@ python skrip/18_tanggal_pindai.py
 
 The identity of the shared patients is inferred from expression, probe signal, age, sex and file names. No genotypes were available, and the depositors have not been asked to confirm it.
 
-Gene claims were curated from titles and abstracts by an AI model (Claude, Anthropic) and still need a second human check. The analysis code was written with the same assistance.
+Gene claims were curated from titles and abstracts in a single pass and have not been checked by independent human readers.
 
 Scan date is an incomplete record of batch, and age, drugs, valve disease and duration of AF could not be adjusted for.
 

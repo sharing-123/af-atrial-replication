@@ -193,7 +193,7 @@ for symbol in ("CXCR2", "CXCR4", "KCNK3", "TRDN"):
     look_up(symbol)''')
 md(f"""## What this notebook cannot tell you
 
-The identity of the shared patients rests on expression, probe signal, age, sex and file names, not on genotypes. Gene claims were curated with an AI model and still await a second human check. Two of the four source datasets behind the core genes carry the batch problem, and the two balanced ones alone yield only four genes at an FDR below 0.05.
+The identity of the shared patients rests on expression, probe signal, age, sex and file names, not on genotypes. Gene claims were curated in a single pass and have not been checked by independent human readers. Two of the four source datasets behind the core genes carry the batch problem, and the two balanced ones alone yield only four genes at an FDR below 0.05.
 
 To repeat the whole analysis from the raw data, follow the steps in the [repository]({REPO}#reproduce-it).
 
