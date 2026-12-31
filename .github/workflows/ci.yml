@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+      - run: uv venv
+      - run: uv pip install pandas scipy statsmodels pytest
+      - run: uv run --no-sync pytest -q
+
+  notebook:
+    name: Notebook
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - run: uv venv
+      - run: uv pip install pandas matplotlib scipy jinja2 nbclient nbformat ipykernel ipython
+      - run: uv run --no-sync python showcase/notebook.py
+
+  package:
+    name: Build and try the wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: Ask the installed wheel for the main result
+        run: |
+          uv venv /tmp/try
+          uv pip install --python /tmp/try dist/*.whl
+          cd /tmp
+          /tmp/try/bin/python -c "import af_atrial_replication as af; t = af.external_test(); print(t); assert round(t.g['pooled'], 2) == 0.94; assert af.replication()['replicated'] == 130; assert len(af.core_genes()) == 134; print(af.scan_days()); print(af.gene('CXCR2')); af.load('later_scores')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error

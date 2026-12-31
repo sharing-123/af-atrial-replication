@@ -7,6 +7,7 @@ authors:
   - {family-names: Rafi, given-names: Muhammad Allam, orcid: "https://orcid.org/0009-0000-3771-4486"}
   - {family-names: Suwana, given-names: Averina Geffanie, orcid: "https://orcid.org/0000-0002-8514-7196"}
 date-released: 2026-12-25
+version: 1.0.1
 doi: 10.5281/zenodo.25683566
 license: MIT
 repository-code: https://github.com/sharing-123/af-atrial-replication

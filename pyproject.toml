@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "af-atrial-replication"
+version = "1.1.0"
+description = "Look up atrial fibrillation genes, score patients and check whether disease and batch are separable"
+dynamic = ["readme"]
+requires-python = ">=3.11"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Lies Dina Liastuti" }, { name = "Muhammad Allam Rafi" }, { name = "Averina Geffanie Suwana" }]
+keywords = ["atrial fibrillation", "gene expression", "replication", "batch effects", "meta-analysis", "GEO"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+
+[project.urls]
+Homepage = "https://sharing-123.github.io/af-atrial-replication/"
+Source = "https://github.com/sharing-123/af-atrial-replication"
+Changelog = "https://github.com/sharing-123/af-atrial-replication/blob/main/CHANGELOG.md"
+Registration = "https://osf.io/fg269"
+Archive = "https://doi.org/10.5281/zenodo.25683566"
+
+[tool.hatch.build.targets.wheel.force-include]
+"af_atrial_replication.py" = "af_atrial_replication/__init__.py"
+"hasil/meta_gen.csv" = "af_atrial_replication/hasil/meta_gen.csv"
+"hasil/gen_skor.json" = "af_atrial_replication/hasil/gen_skor.json"
+"hasil/pasangan_artikel_gen.csv" = "af_atrial_replication/hasil/pasangan_artikel_gen.csv"
+"hasil/tanggal_pindai.csv" = "af_atrial_replication/hasil/tanggal_pindai.csv"
+"hasil/eksternal_skor.csv" = "af_atrial_replication/hasil/eksternal_skor.csv"
+"hasil/eksternal_tambahan_skor.csv" = "af_atrial_replication/hasil/eksternal_tambahan_skor.csv"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/af_atrial_replication.py",
+  "/hasil/meta_gen.csv",
+  "/hasil/gen_skor.json",
+  "/hasil/hash_gen_beku.txt",
+  "/hasil/pasangan_artikel_gen.csv",
+  "/hasil/tanggal_pindai.csv",
+  "/hasil/eksternal.json",
+  "/hasil/eksternal_skor.csv",
+  "/hasil/eksternal_tambahan.json",
+  "/hasil/eksternal_tambahan_skor.csv",
+  "/hasil/replikasi_literatur.json",
+  "/tests",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
+  "/CITATION.cff",
+]
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?s)```mermaid.*?```\n\n'
+replacement = ""
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'assets/(\w+)\.webp'
+replacement = 'assets/pypi/\1.jpg'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="(assets/[^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/sharing-123/af-atrial-replication/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(href="|\]\()(?!https?:|#|mailto:)([^")]+)'
+replacement = '\1https://github.com/sharing-123/af-atrial-replication/blob/main/\2'
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

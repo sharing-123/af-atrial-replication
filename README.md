@@ -14,12 +14,13 @@
   <a href="PROTOKOL.md"><img src="https://img.shields.io/badge/Protocol-hashed-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="Hashed protocol"></a>
   <a href="https://osf.io/fg269"><img src="https://img.shields.io/badge/OSF-retrospective-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=osf&logoColor=6fb1f5" alt="Retrospective OSF registration"></a>
   <a href="https://doi.org/10.5281/zenodo.25683566"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25683566-e6c48e?style=for-the-badge&labelColor=0b101b" alt="Zenodo DOI"></a>
+  <a href="https://pypi.org/project/af-atrial-replication/"><img src="https://img.shields.io/pypi/v/af-atrial-replication?style=for-the-badge&label=PyPI&labelColor=0b101b&color=e6c48e" alt="Version on PyPI"></a>
   <a href="#our-own-score-failed-as-well"><img src="https://img.shields.io/badge/External_test-not_met-ff5a6c?style=for-the-badge&labelColor=0b101b" alt="External test not met"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-6fb1f5?style=for-the-badge&labelColor=0b101b&logo=python&logoColor=6fb1f5" alt="Python 3.12"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6fb1f5?style=for-the-badge&labelColor=0b101b" alt="MIT licence"></a>
 </p>
 
-<p align="center"><a href="#what-we-found">Findings</a> &nbsp;·&nbsp; <a href="#the-notebook">Notebook</a> &nbsp;·&nbsp; <a href="#how-the-study-runs">Design</a> &nbsp;·&nbsp; <a href="#reproduce-it">Reproduce it</a> &nbsp;·&nbsp; <a href="#what-remains-uncertain">Limits</a> &nbsp;·&nbsp; <a href="#citation-and-licence">Cite</a></p>
+<p align="center"><a href="#what-we-found">Findings</a> &nbsp;·&nbsp; <a href="#the-notebook">Notebook</a> &nbsp;·&nbsp; <a href="#the-package">Package</a> &nbsp;·&nbsp; <a href="#how-the-study-runs">Design</a> &nbsp;·&nbsp; <a href="#reproduce-it">Reproduce it</a> &nbsp;·&nbsp; <a href="#what-remains-uncertain">Limits</a> &nbsp;·&nbsp; <a href="#citation-and-licence">Cite</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
@@ -88,6 +89,26 @@ CXCR2  pooled g 1.09, FDR 0.452, not a core gene, named in 11 curated articles
   GSE41177 2.15  GSE79768 2.19  GSE115574 -0.23  GSE14975 0.77
 ```
 
+## The package
+
+The result tables and the functions that read them can be installed with Python 3.11 or later.
+
+```bash
+pip install af-atrial-replication
+```
+
+```python
+import af_atrial_replication as af
+
+af.gene("CXCR2")              # effect in each dataset, FDR and number of articles
+af.external_test()            # the primary test, recomputed from the score of every patient
+af.scan_days()                # the table of scan days shown above
+af.score(expression)          # core gene score, genes in rows and samples in columns
+af.batch_overlap(af_status, scan_day)  # do any of your batches hold both groups
+```
+
+`batch_overlap` may be the most useful of these for new data. When it reports no mixed batches, a difference between patients and controls cannot be told apart from a difference between batches. The score is supplied so that others can examine it. It failed its external test and has no diagnostic use.
+
 ## How the study runs
 
 ```mermaid
@@ -120,6 +141,8 @@ python skrip/09_dampak.py             # effect of the data problems
 python skrip/19_dampak_batch.py       # confounded against balanced datasets
 python skrip/13_audit.py              # recomputes the key numbers independently
 ```
+
+`python -m pytest` compares the package with the published results, and the same comparison runs on GitHub after every change.
 
 A clean download and rerun of these steps on 25 December 2026 reproduced every result file byte for byte.
 
@@ -165,6 +188,6 @@ Scan date is an incomplete record of batch, and age, drugs, valve disease and du
 
 ## Citation and licence
 
-GitHub offers a ready reference under *Cite this repository*, taken from [CITATION.cff](CITATION.cff). The code and results are archived at [doi.org/10.5281/zenodo.25683566](https://doi.org/10.5281/zenodo.25683566), without the illustrations. Code is released under the [MIT licence](LICENSE) and the result tables under CC BY 4.0. The source data belong to their depositors, so please cite the original GEO series as well.
+GitHub offers a ready reference under *Cite this repository*, taken from [CITATION.cff](CITATION.cff). The code and results are archived at [doi.org/10.5281/zenodo.25683566](https://doi.org/10.5281/zenodo.25683566), without the illustrations or the later Python package. Code is released under the [MIT licence](LICENSE) and the result tables under CC BY 4.0. The source data belong to their depositors, so please cite the original GEO series as well.
 
 The heart comes from the [HuBMAP Human Reference Atlas](https://humanatlas.io/3d-reference-library), CC BY 4.0, recoloured. The rhythm drawn around it is schematic.
